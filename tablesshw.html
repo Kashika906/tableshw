@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grocery List Table</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 28%;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background: #2ecc71;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #27ae60;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f1f1;
+        }
+
+        .total {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🛒 Grocery List</h2>
+
+    <input type="text" id="item" placeholder="Item name">
+    <input type="number" id="quantity" placeholder="Qty">
+    <input type="number" id="price" placeholder="Price">
+    <button onclick="addItem()">Add</button>
+
+    <table id="groceryTable">
+        <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Total</th>
+        </tr>
+    </table>
+
+    <div class="total" id="grandTotal">
+        Grand Total: ₹0
+    </div>
+</div>
+
+<script>
+
+let totalAmount = 0;
+
+function addItem() {
+    let item = document.getElementById("item").value;
+    let quantity = parseFloat(document.getElementById("quantity").value);
+    let price = parseFloat(document.getElementById("price").value);
+
+    if (item === "" || isNaN(quantity) || isNaN(price)) {
+        alert("Please fill all fields correctly!");
+        return;
+    }
+
+    let table = document.getElementById("groceryTable");
+    let row = table.insertRow();
+
+    let cell1 = row.insertCell(0);
+    let cell2 = row.insertCell(1);
+    let cell3 = row.insertCell(2);
+    let cell4 = row.insertCell(3);
+
+    let itemTotal = quantity * price; 
+    totalAmount += itemTotal;
+
+    cell1.innerHTML = item;
+    cell2.innerHTML = quantity; 
+    cell3.innerHTML = "₹" + price;
+    cell4.innerHTML = "₹" + itemTotal; 
+
+    document.getElementById("grandTotal").innerText =
+        "Grand Total: ₹" + totalAmount;  
+
+    // Clear inputs
+    document.getElementById("item").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("price").value = "";
+}
+
+</script>
+
+</body>
+</html>
